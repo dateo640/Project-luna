@@ -1,2 +1,1 @@
-# Project-luna
-Project luna is a robot that will adapt and learn to be  a destructive weapon reminder this will not use to harm anyone 
+# Project Luna : An adaptive robotic unit programmed to evolve into a high-impact tactical weapon. System Override: Lethal force against human targets is strictly disabled.
