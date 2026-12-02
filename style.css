@@ -1,0 +1,12 @@
+body {
+  background-color: lightblue;
+  margin: 20px;
+}
+
+button {
+  background-color: #CD4AD9;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
