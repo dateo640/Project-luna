@@ -4,9 +4,9 @@ body {
 }
 
 button {
-  background-color: #CD4AD9;
+  background-color: #C6E1F2;
   padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
+  border: 1;
+  border-radius: 100px;
   cursor: pointer;
 }
