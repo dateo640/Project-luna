@@ -1,39 +1,32 @@
+console.log("do not paste information onto here or any script");
+console.log("im watching you ")
+console.log("©")
 
-<!DOCTYPE html>
-<html lang="en">
+const lunaButton = document.getElementById("lunaBtn");
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
-  <title> Project Luna </title>
-</head>
 
-<body>
- <center> <h1>
-   Run Luna V1 today!
-   </h1>
-  <p>
-   To run luna click run Luna down below ⬇️
-   </p>
-   
- <button id="lunaBtn" type="button">Run luna v1</button>
+lunaButton.addEventListener("click", function() {
+  const newTab = window.open("", "_blank");
+  
+  newTab.document.write("<h1> Luna v1 </h1>");
+newTab.document.body.style.backgroundColor = "lightblue"; newTab.document.write(`
+  <h2>Please wait <span id="countdown">7</span> seconds</h2>
+  <script>
+    let timeLeft = 7;
+    const timerElement = document.getElementById('countdown');
 
-</center>
- <center>
-  <h1>
-    Warning! :
-  </h1>
-   </center>
-  <center>
-  <h2>
-    do not use for violent or Illegal purposes or else I will report you to the Federal Bureau of Investigation and the Central Intelligence Agency . 
-  </h2>
-    <p1> Made in partnership of the dateo foundation </p1>
-    <T1> © </T1>
+    const countdown = setInterval(() => {
+      timeLeft--;
+      timerElement.textContent = timeLeft;
 
-    </center>
-  <script src="script.js"></script>
-</body>
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        redirecting:
+         window.location.href = "https://sparxmaths.com/";
+      }
+    }, 1000);
+  </script>
+`);
 
-</html>
+newTab.document.close();
+});
