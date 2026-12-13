@@ -1,42 +1,285 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
-  <title> Project Luna </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Project Luna face detection demo.">
+  <title>Project Luna</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 18px;
+  background: #eaf5fb;
+  color: #172b3a;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+button {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #176b91;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #105575;
+}
+
+button:focus-visible {
+  outline: 3px solid #f0a33a;
+  outline-offset: 3px;
+}
+
+.notice {
+  max-width: 680px;
+  margin: 34px auto 18px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.notice h2 {
+  margin-top: 0;
+}
+
+.credit {
+  color: #526675;
+  font-size: .9rem;
+}
+
+.logo {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 18px auto 0;
+  border-radius: 14px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 24px 14px;
+  }
+}
+
+button { margin: 6px; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+#countdown { font-size: 2rem; font-weight: 700; }
+.panel { margin: 24px auto; padding: 20px; max-width: 760px; border-radius: 16px; background: white; box-shadow: 0 5px 22px #16354a12; }
+#camera-view { position: relative; width: min(100%, 640px); margin: 18px auto; overflow: hidden; border-radius: 12px; background: #10232b; }
+#camera-video { display: block; width: 100%; height: auto; }
+#camera-video.mirrored { transform: scaleX(-1); }
+#face-boxes { position: absolute; inset: 0; width: 100%; height: 100%; }
+#scan-line { position: absolute; left: 0; width: 100%; height: 3px; background: #64ffda; box-shadow: 0 0 12px 4px #64ffda; animation: scan 2.5s ease-in-out infinite alternate; }
+@keyframes scan { from { top: 0; } to { top: calc(100% - 3px); } }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { #scan-line { animation: none; } }
+  </style>
 </head>
-
 <body>
- <center> <h1>
-   Meet Luna AI!
-   </h1>
-  <p>
-   Click below to start the Luna demo ⬇️
-   </p>
-   
- <button id="lunaBtn" type="button">Run Luna AI</button>
+  <main id="home">
+    <h1>Meet Luna AI</h1>
+    <p>Click below to start the Luna demo.</p>
+    <button id="lunaBtn" type="button">Run Luna AI</button>
 
-</center>
- <center>
-  <h1>
-    Warning! :
-  </h1>
-   </center>
-  <center>
-  <h2>
-    do not use for violent or Illegal purposes or else I will report you to the Federal Bureau of Investigation and the Central Intelligence Agency . 
-  </h2>
-    <p1> Made in partnership of the dateo foundation </p1>
-    <T1> © </T1>
+    <section class="notice" aria-labelledby="notice-heading">
+      <h2 id="notice-heading">Safety notice</h2>
+      <p>This is a demonstration project. It is not designed or intended to control physical equipment or harm people.</p>
+    </section>
+  </main>
+  <main id="luna" hidden>
+    <h1>Luna AI</h1>
+    <p id="status" role="status" aria-live="polite">Neural network connecting…</p>
+    <p id="countdown">4</p>
 
-    </center>
-  <center>
-  <img src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyeDA3aDMxNGl6YTJlNWxlNzB6ZDY4MTB1ejQ1NTBzdWY2a25nZG5laiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/zaNNXbxNFwsM4fwN2R/200w.gif" width = 200>
-    </center>
-  <script src="javascript.js"></script>
+    <section id="camera-panel" class="panel" hidden>
+      <h2>Camera preview</h2>
+      <p>Camera access is optional. The preview stays in this browser and is not uploaded.</p>
+      <p id="camera-status" role="status" aria-live="polite">Select Open camera to continue.</p>
+      <button id="camera-start" type="button">Open camera</button>
+      <div id="camera-view" hidden>
+        <video id="camera-video" autoplay playsinline muted></video>
+        <canvas id="face-boxes" aria-hidden="true"></canvas>
+        <div id="scan-line" aria-hidden="true"></div>
+      </div>
+      <p id="face-status" role="status" aria-live="polite"></p>
+      <button id="camera-off" type="button" hidden>Turn camera off</button>
+    </section>
+  </main>
+
+  <footer style="text-align:center">
+    <p class="credit">Made in partnership with the Dateo Foundation · ©</p>
+    <img
+      class="logo"
+      src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyeDA3aDMxNGl6YTJlNWxlNzB6ZDY4MTB1ejQ1NTBzdWY2a25nZG5laiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/zaNNXbxNFwsM4fwN2R/200w.gif"
+      width="200"
+      height="200"
+      alt="Project Luna animation"
+      loading="lazy">
+  </footer>
+
+  <script>
+    // Face detection only: it finds where faces are, not whose they are.
+    const FACE_API = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15";
+    const BOOT_SECONDS = 4;
+    const $ = (id) => document.getElementById(id);
+    const video = $("camera-video");
+    const overlay = $("face-boxes");
+
+    let detectorPromise = null;
+    let stream = null;
+
+    // Loads the model once, then runs it on a blank image so the first real frame is quick.
+    function loadDetector() {
+      if (!detectorPromise) {
+        detectorPromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = FACE_API + "/dist/face-api.js";
+          script.onload = resolve;
+          script.onerror = () => { script.remove(); reject(new Error("Library did not load")); };
+          document.head.appendChild(script);
+        }).then(async () => {
+          await faceapi.nets.tinyFaceDetector.loadFromUri(FACE_API + "/model");
+          // A smaller inputSize is faster; raise it to 320 or 416 to find faces farther away.
+          const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 });
+          const blank = document.createElement("canvas");
+          blank.width = blank.height = 224;
+          await faceapi.detectAllFaces(blank, options);
+          return options;
+        }).catch((error) => {
+          detectorPromise = null;
+          throw error;
+        });
+      }
+      return detectorPromise;
+    }
+
+    $("lunaBtn").addEventListener("click", () => {
+      $("home").hidden = true;
+      $("luna").hidden = false;
+      const model = loadDetector().then(() => true, () => false);
+      let secondsLeft = BOOT_SECONDS;
+
+      const timer = setInterval(async () => {
+        secondsLeft -= 1;
+        $("countdown").textContent = secondsLeft;
+        if (secondsLeft > 0) return;
+
+        clearInterval(timer);
+        $("countdown").hidden = true;
+        $("status").textContent = await model
+          ? "Neural network connected."
+          : "Face detection did not load. Check your internet connection.";
+        $("camera-panel").hidden = false;
+      }, 1000);
+    });
+
+    function drawFaces(faces) {
+      const context = overlay.getContext("2d");
+      const mirrored = video.classList.contains("mirrored");
+      context.clearRect(0, 0, overlay.width, overlay.height);
+      context.strokeStyle = "#64ffda";
+      context.lineWidth = Math.max(2, overlay.width / 200);
+      faces.forEach((face) => {
+        const { x, y, width, height } = face.box;
+        context.strokeRect(mirrored ? overlay.width - x - width : x, y, width, height);
+      });
+    }
+
+    async function detectLoop(current) {
+      $("face-status").textContent = "Loading face detection…";
+      try {
+        const options = await loadDetector();
+        while (stream === current) {
+          const faces = await faceapi.detectAllFaces(video, options);
+          if (stream !== current) return;
+
+          if (overlay.width !== video.videoWidth || overlay.height !== video.videoHeight) {
+            overlay.width = video.videoWidth;
+            overlay.height = video.videoHeight;
+          }
+          drawFaces(faces);
+
+          const message = faces.length === 1 ? "1 face detected" : faces.length + " faces detected";
+          if ($("face-status").textContent !== message) $("face-status").textContent = message;
+          await new Promise(requestAnimationFrame);
+        }
+      } catch (error) {
+        if (stream === current) {
+          $("face-status").textContent = "Face detection is unavailable. Check your internet connection.";
+        }
+      }
+    }
+
+    function stopCamera() {
+      if (stream) stream.getTracks().forEach((track) => track.stop());
+      stream = null;
+      video.srcObject = null;
+      overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
+      $("face-status").textContent = "";
+      $("camera-view").hidden = $("camera-off").hidden = true;
+      $("camera-start").hidden = false;
+    }
+
+    $("camera-start").addEventListener("click", async () => {
+      const status = $("camera-status");
+      if (!navigator.mediaDevices?.getUserMedia) {
+        status.textContent = "This browser cannot use the camera here. Try Chrome or Edge using localhost or HTTPS.";
+        return;
+      }
+      $("camera-start").disabled = true;
+      status.textContent = "Waiting for camera permission…";
+      try {
+        const current = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        stream = current;
+        video.srcObject = current;
+        video.classList.toggle("mirrored",
+          current.getVideoTracks()[0].getSettings().facingMode !== "environment");
+        $("camera-view").hidden = false;
+        await video.play();
+        $("camera-start").hidden = true;
+        $("camera-off").hidden = false;
+        status.textContent = "Camera is on. Boxes show where faces are. Nobody is identified.";
+        detectLoop(current);
+      } catch (error) {
+        stopCamera();
+        if (error.name === "NotAllowedError") {
+          status.textContent = "Camera is blocked. Allow it in your browser and computer settings, then try again.";
+        } else if (error.name === "NotFoundError") {
+          status.textContent = "No camera was found.";
+        } else {
+          status.textContent = "Could not start the camera: " + error.message;
+        }
+      } finally {
+        $("camera-start").disabled = false;
+      }
+    });
+
+    $("camera-off").addEventListener("click", () => {
+      stopCamera();
+      $("camera-status").textContent = "Camera is off.";
+    });
+
+    window.addEventListener("pagehide", stopCamera);
+  </script>
 </body>
-
 </html>
