@@ -100,7 +100,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 
     <section class="notice" aria-labelledby="notice-heading">
       <h2 id="notice-heading">Safety notice</h2>
-      <p>This is a demonstration project. It is not designed or intended to control physical equipment or harm people.</p>
+      <p>This is a demonstration project made by the dateo foundation .</p>
     </section>
   </main>
   <main id="luna" hidden>
@@ -135,7 +135,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   </footer>
 
   <script>
-    // Face detection only: it finds where faces are, not whose they are.
+    
     const FACE_API = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15";
     const BOOT_SECONDS = 4;
     const $ = (id) => document.getElementById(id);
@@ -145,7 +145,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
     let detectorPromise = null;
     let stream = null;
 
-    // Loads the model once, then runs it on a blank image so the first real frame is quick.
+   
     function loadDetector() {
       if (!detectorPromise) {
         detectorPromise = new Promise((resolve, reject) => {
@@ -156,7 +156,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
           document.head.appendChild(script);
         }).then(async () => {
           await faceapi.nets.tinyFaceDetector.loadFromUri(FACE_API + "/model");
-          // A smaller inputSize is faster; raise it to 320 or 416 to find faces farther away.
+          
           const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 });
           const blank = document.createElement("canvas");
           blank.width = blank.height = 224;
