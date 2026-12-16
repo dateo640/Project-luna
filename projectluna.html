@@ -173,19 +173,19 @@ button:disabled { opacity: .55; cursor: not-allowed; }
     $("lunaBtn").addEventListener("click", () => {
       $("home").hidden = true;
       $("luna").hidden = false;
-      const model = loadDetector().then(() => true, () => false);
+      loadDetector().then(
+        () => { $("status").textContent = "Neural network connected."; },
+        () => { $("status").textContent = "Face detection did not load. You can still open the camera."; }
+      );
       let secondsLeft = BOOT_SECONDS;
 
-      const timer = setInterval(async () => {
+      const timer = setInterval(() => {
         secondsLeft -= 1;
         $("countdown").textContent = secondsLeft;
         if (secondsLeft > 0) return;
 
         clearInterval(timer);
         $("countdown").hidden = true;
-        $("status").textContent = await model
-          ? "Neural network connected."
-          : "Face detection did not load. Check your internet connection.";
         $("camera-panel").hidden = false;
       }, 1000);
     });
